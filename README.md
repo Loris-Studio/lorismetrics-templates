@@ -27,8 +27,8 @@ Loris Metrics reads only `template.json`, the README and icon it names, and `dis
 points to. Everything else here (sources, fixtures, tooling, CI) is for us. Layout templates keep their
 card in `card.yaml` and build it to `dist/card.json`.
 
-The [template SDK](https://github.com/Loris-Studio/template-sdk) has the builders, the `lm-template` CLI
-and the [authoring guide](https://github.com/Loris-Studio/template-sdk/blob/main/docs/authoring.md).
+The [template SDK](https://github.com/Loris-Studio/lorismetrics-template-sdk) has the builders, the `lm-template` CLI
+and the [authoring guide](https://github.com/Loris-Studio/lorismetrics-template-sdk/blob/main/docs/authoring.md).
 
 ## Working here
 
@@ -44,7 +44,7 @@ npx lm-template preview templates/error-budget --fixture burning
 1. Bump `version` in the template's `template.json`, `pnpm build`, commit `dist/`.
 2. Tag `<folder>@<version>`, for example `git tag error-budget@1.1.0`, and push the tag.
 3. In Loris Metrics, signed in as Loris Studio: Gallery → My templates → New version (or Publish from GitHub
-   the first time: repository `Loris-Studio/templates`, folder `templates/error-budget`, the tag).
+   the first time: repository `Loris-Studio/lorismetrics-templates`, folder `templates/error-budget`, the tag).
 
 `publisher.code` in each `template.json` is the Loris Studio account's publisher code.
 

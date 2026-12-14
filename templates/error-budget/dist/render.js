@@ -1,4 +1,4 @@
-// ../template-sdk/packages/template-sdk/dist/builders.js
+// @lorismetrics/template-sdk/dist/builders.js
 var clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== void 0));
 var el = (type, props) => ({ type, ...clean(props) });
 function card(body, header) {
@@ -20,7 +20,7 @@ function chart(opts) {
   return el("chart", { ...opts, series: opts.series.map((s) => clean(s)) });
 }
 
-// ../template-sdk/packages/template-sdk/dist/render.js
+// @lorismetrics/template-sdk/dist/render.js
 function defineRender(render) {
   return render;
 }
@@ -29,7 +29,7 @@ function round(v, decimals = 0) {
   return Math.round(v * f) / f;
 }
 
-// templates/error-budget/src/render.ts
+// src/render.ts
 var render_default = defineRender((config, data) => {
   const day = data.day ?? {};
   const errors = day[config.errors]?.series ?? [];

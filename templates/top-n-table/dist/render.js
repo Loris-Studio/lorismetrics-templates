@@ -1,4 +1,4 @@
-// ../template-sdk/packages/template-sdk/dist/builders.js
+// @lorismetrics/template-sdk/dist/builders.js
 var clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== void 0));
 var el = (type, props) => ({ type, ...clean(props) });
 function card(body, header) {
@@ -17,7 +17,7 @@ function progress(opts) {
   return el("progress", opts);
 }
 
-// ../template-sdk/packages/template-sdk/dist/render.js
+// @lorismetrics/template-sdk/dist/render.js
 function defineRender(render) {
   return render;
 }
@@ -29,7 +29,7 @@ function round(v, decimals = 0) {
   return Math.round(v * f) / f;
 }
 
-// templates/top-n-table/src/render.ts
+// src/render.ts
 var render_default = defineRender((config, data) => {
   const now = data.now ?? {};
   const ranked = config.items.map((it) => ({ label: it.label || it.field, value: num(now[it.field]?.last) })).filter((r) => r.value !== null).sort((a, b) => config.order === "lowest" ? a.value - b.value : b.value - a.value).slice(0, config.count);
