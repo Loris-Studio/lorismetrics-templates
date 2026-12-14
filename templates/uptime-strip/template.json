@@ -1,0 +1,32 @@
+{
+  "$schema": "https://lorismetrics.com/schema/template.v1.json",
+  "name": "Uptime strip",
+  "version": "1.0.0",
+  "kind": "layout",
+  "description": "Whether a check is up now, the share of the last 24 hours it was up, and a strip of each hour.",
+  "tags": ["uptime", "health"],
+  "icon": "icon.svg",
+  "readme": "README.md",
+  "license": "MIT",
+  "publisher": { "code": "lmp_0000000000" },
+  "dist": "dist",
+  "entry": "card.json",
+  "config": {
+    "type": "object",
+    "required": ["field"],
+    "properties": {
+      "field": { "title": "Up (1) or down (0)", "x-lm-field": { "types": ["int", "double"] } },
+      "label": { "type": "string", "maxLength": 40 }
+    }
+  },
+  "queries": {
+    "now": { "fields": [{ "$": "config.field" }], "agg": "last", "interval": "view" },
+    "day": { "fields": [{ "$": "config.field" }], "agg": "min", "interval": "1h", "range": "24h" }
+  },
+  "alerts": [
+    { "key": "down", "name": "Down", "field": { "$": "config.field" }, "mode": "push",
+      "comparison": "below", "threshold": 1, "severity": "critical" },
+    { "key": "silent", "name": "No check", "field": { "$": "config.field" }, "mode": "push",
+      "comparison": "noData", "hold": "15m", "severity": "warning" }
+  ]
+}

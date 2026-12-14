@@ -1,0 +1,99 @@
+{
+  "header": {
+    "title": {
+      "$": "config.label"
+    }
+  },
+  "body": [
+    {
+      "type": "columns",
+      "columns": [
+        {
+          "body": [
+            {
+              "type": "stat",
+              "label": "Now",
+              "size": "l",
+              "value": {
+                "$": "now[config.field].last",
+                "format": {
+                  "decimals": 0
+                }
+              },
+              "color": {
+                "$": "now[config.field].last",
+                "thresholds": [
+                  [
+                    null,
+                    "critical"
+                  ],
+                  [
+                    1,
+                    "ok"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "align": "end",
+          "body": [
+            {
+              "type": "stat",
+              "label": "Up, 24 h",
+              "size": "l",
+              "value": {
+                "$": "day[config.field].mean",
+                "format": {
+                  "percent": true,
+                  "decimals": 1
+                }
+              },
+              "color": {
+                "$": "day[config.field].mean",
+                "thresholds": [
+                  [
+                    null,
+                    "critical"
+                  ],
+                  [
+                    0.95,
+                    "warning"
+                  ],
+                  [
+                    0.999,
+                    "ok"
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chart",
+      "kind": "step",
+      "height": 36,
+      "yAxis": {
+        "min": 0,
+        "max": 1
+      },
+      "series": [
+        {
+          "data": {
+            "$": "day[config.field].series"
+          },
+          "color": "ok",
+          "label": "Up"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "style": "caption",
+      "text": "An hour counts as up only if every check in it was up."
+    }
+  ]
+}

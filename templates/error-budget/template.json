@@ -1,0 +1,32 @@
+{
+  "$schema": "https://lorismetrics.com/schema/template.v1.json",
+  "name": "Error budget",
+  "version": "1.0.0",
+  "kind": "code",
+  "description": "Success rate over the last 24 hours against your SLO, with how much of the error budget is left and the hourly error rate.",
+  "tags": ["reliability", "sre", "slo"],
+  "icon": "icon.svg",
+  "readme": "README.md",
+  "license": "MIT",
+  "publisher": { "code": "lmp_0000000000" },
+  "dist": "dist",
+  "entry": "render.js",
+  "config": {
+    "type": "object",
+    "required": ["errors", "requests"],
+    "properties": {
+      "errors":   { "title": "Errors", "x-lm-field": { "types": ["int", "double"] } },
+      "requests": { "title": "Requests", "x-lm-field": { "types": ["int", "double"] } },
+      "slo":      { "title": "SLO (%)", "type": "number", "minimum": 50, "maximum": 99.999, "default": 99.9 },
+      "label":    { "type": "string", "maxLength": 40 }
+    }
+  },
+  "queries": {
+    "day": { "fields": [{ "$": "config.errors" }, { "$": "config.requests" }], "agg": "mean", "interval": "1h", "range": "24h" }
+  },
+  "alerts": [
+    { "key": "error-spike", "name": "Errors spiking", "field": { "$": "config.errors" },
+      "mode": "aggregate", "agg": "mean", "interval": "1h", "comparison": "above",
+      "threshold": 10, "hold": 2, "severity": "warning" }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "config": {
+    "title": "Field sensors", "low": 20,
+    "items": [
+      { "field": "s1", "label": "North gate" }, { "field": "s2", "label": "Pump house" },
+      { "field": "s3", "label": "Greenhouse" }, { "field": "s4", "label": "Barn" }
+    ]
+  },
+  "data": { "now": { "s1": [86], "s2": [43], "s3": [12], "s4": [null] } }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "loris-studio-templates",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.18.0",
+  "scripts": {
+    "build": "node scripts/each.mjs build",
+    "validate": "node scripts/each.mjs validate",
+    "test": "node scripts/each.mjs test --check-dist",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@lorismetrics/cli": "^0.1.0",
+    "@lorismetrics/template-sdk": "^0.1.0",
+    "typescript": "^5.9.3"
+  }
+}

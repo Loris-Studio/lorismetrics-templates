@@ -1,0 +1,38 @@
+{
+  "$schema": "https://lorismetrics.com/schema/template.v1.json",
+  "name": "Top N",
+  "version": "1.0.0",
+  "kind": "code",
+  "description": "Ranks up to twenty fields by their latest value and shows the top ones as a table with a bar each.",
+  "tags": ["ranking", "table"],
+  "icon": "icon.svg",
+  "readme": "README.md",
+  "license": "MIT",
+  "publisher": { "code": "lmp_0000000000" },
+  "dist": "dist",
+  "entry": "render.js",
+  "config": {
+    "type": "object",
+    "required": ["items"],
+    "properties": {
+      "items": {
+        "type": "array", "minItems": 1, "maxItems": 20,
+        "items": {
+          "type": "object",
+          "required": ["field"],
+          "properties": {
+            "field": { "x-lm-field": { "types": ["double", "int"] } },
+            "label": { "type": "string", "maxLength": 40 }
+          }
+        }
+      },
+      "count": { "title": "How many", "type": "integer", "minimum": 1, "maximum": 20, "default": 5 },
+      "order": { "title": "Order", "type": "string", "enum": ["highest", "lowest"], "default": "highest" },
+      "unit":  { "type": "string", "maxLength": 12 },
+      "title": { "type": "string", "maxLength": 40 }
+    }
+  },
+  "queries": {
+    "now": { "fields": { "$": "config.items[*].field" }, "agg": "last", "interval": "view" }
+  }
+}

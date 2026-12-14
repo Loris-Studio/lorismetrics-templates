@@ -1,0 +1,52 @@
+{
+  "header": {
+    "title": {
+      "$": "config.title"
+    }
+  },
+  "body": [
+    {
+      "type": "columns",
+      "minColumnWidth": 96,
+      "each": {
+        "$": "config.items"
+      },
+      "column": {
+        "align": "center",
+        "body": [
+          {
+            "type": "gauge",
+            "label": {
+              "$": "item.label"
+            },
+            "value": {
+              "$": "now[item.field].last"
+            },
+            "unit": "%",
+            "min": 0,
+            "max": 100,
+            "color": {
+              "$": "now[item.field].last",
+              "thresholds": [
+                [
+                  null,
+                  "critical"
+                ],
+                [
+                  {
+                    "$": "config.low"
+                  },
+                  "warning"
+                ],
+                [
+                  50,
+                  "ok"
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

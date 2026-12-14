@@ -1,0 +1,11 @@
+{
+  "config": {
+    "title": "Latency by region", "unit": "ms", "count": 3,
+    "items": [
+      { "field": "lat_eu", "label": "Europe" }, { "field": "lat_us", "label": "US East" },
+      { "field": "lat_ap", "label": "Asia Pacific" }, { "field": "lat_sa", "label": "South America" },
+      { "field": "lat_af", "label": "Africa" }
+    ]
+  },
+  "data": { "now": { "lat_eu": [41.2], "lat_us": [63.8], "lat_ap": [182.4], "lat_sa": [141.0], "lat_af": [null] } }
+}
