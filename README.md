@@ -37,6 +37,7 @@ pnpm install
 pnpm build       # lm-template build on every template
 pnpm test        # validate, draw every fixture, and check dist/ is a fresh build
 npx lm-template preview templates/error-budget --fixture burning
+npx lm-template preview templates/error-budget --web   # draw it in the browser, redrawn on save
 ```
 
 ## Publishing a version
