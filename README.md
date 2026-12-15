@@ -40,6 +40,15 @@ npx lm-template preview templates/error-budget --fixture burning
 npx lm-template preview templates/error-budget --web   # draw it in the browser, redrawn on save
 ```
 
+Without npm or npx, run the CLI through pnpm:
+
+```bash
+pnpm exec lm-template preview templates/error-budget --fixture burning
+pnpm exec lm-template preview templates/error-budget --web
+pnpm exec lm-template build templates/error-budget
+pnpm exec lm-template test templates/error-budget --check-dist
+```
+
 ## Publishing a version
 
 1. Bump `version` in the template's `template.json`, `pnpm build`, commit `dist/`.
