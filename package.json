@@ -10,8 +10,8 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@lorismetrics/cli": "^0.1.0",
-    "@lorismetrics/template-sdk": "^0.1.0",
+    "@lorismetrics/cli": "^0.2.0",
+    "@lorismetrics/template-sdk": "^0.2.0",
     "typescript": "^5.9.3"
   }
 }

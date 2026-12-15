@@ -9,11 +9,11 @@ importers:
   .:
     devDependencies:
       '@lorismetrics/cli':
-        specifier: ^0.1.0
-        version: 0.1.2
+        specifier: ^0.2.0
+        version: 0.2.0
       '@lorismetrics/template-sdk':
-        specifier: ^0.1.0
-        version: 0.1.2
+        specifier: ^0.2.0
+        version: 0.2.0
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
@@ -191,15 +191,15 @@ packages:
   '@jitl/quickjs-wasmfile-release-sync@0.32.0':
     resolution: {integrity: sha512-BKNDI/TPBfGlLNGYpLrhcDGXmIk4xHm4MRAisOBnOzpXVn9HZWsfmMAc9WMBrAHjvvds6HOikKeaOBKdPdpVrg==}
 
-  '@lorismetrics/card@0.1.2':
-    resolution: {integrity: sha512-idtFHSRXo8VSDdnFBn0q5hSt3Uso5iEUeS3rflLnygq8HXfFwJk7o+jdYz6gWQBuab/wUQG0TqmhwOjzAKsPzw==}
+  '@lorismetrics/card@0.2.0':
+    resolution: {integrity: sha512-Cii/enjNrzS1mxfF2ZCRub/gMyt9NGncvpHxfmP9zi7msMMMqd1TsYH4LGknNwmEhobF1+CIFBjYUSvGVTkVeA==}
 
-  '@lorismetrics/cli@0.1.2':
-    resolution: {integrity: sha512-TjST+4INkK8YbxvQsplEvAS9grEvRAKcQtchrh/uClFFLC8k4SmuSbMmb87n+dR0155kuEyQtK9Gx6jafI/xmw==}
+  '@lorismetrics/cli@0.2.0':
+    resolution: {integrity: sha512-570pZKAYoDFZCkgA7iw3DEIQSohjajn9LOf6HGGPRPGeQzDslWK2IJ+C0WIzxQ6hV2p86Z49TcFvgy8W5GSTog==}
     hasBin: true
 
-  '@lorismetrics/template-sdk@0.1.2':
-    resolution: {integrity: sha512-xXdNhTaS1sR54gtD/e7MS2eO/7mjxtCUnSZ7WX27YV8l3NIjKObUVvpeZd3laPOGc94LR9FQsJ88q+Eb1OsLHg==}
+  '@lorismetrics/template-sdk@0.2.0':
+    resolution: {integrity: sha512-Pn2M9xu9X9aWt+arUC+iEA/fN4tpeMp34KYwgcuFEWItFuyc4Na/vDjEV21Rclqg3tqM8dD+Xh3OyE1i2pakXA==}
 
   esbuild@0.25.12:
     resolution: {integrity: sha512-bbPBYYrtZbkt6Os6FiTLCTFxvq4tt3JKall1vRwshA3fdVztsLAatFaZobhkBC8/BrPetoa0oksYoKXoG4ryJg==}
@@ -321,18 +321,18 @@ snapshots:
     dependencies:
       '@jitl/quickjs-ffi-types': 0.32.0
 
-  '@lorismetrics/card@0.1.2': {}
+  '@lorismetrics/card@0.2.0': {}
 
-  '@lorismetrics/cli@0.1.2':
+  '@lorismetrics/cli@0.2.0':
     dependencies:
-      '@lorismetrics/card': 0.1.2
-      '@lorismetrics/template-sdk': 0.1.2
+      '@lorismetrics/card': 0.2.0
+      '@lorismetrics/template-sdk': 0.2.0
       esbuild: 0.25.12
       yaml: 2.9.1
 
-  '@lorismetrics/template-sdk@0.1.2':
+  '@lorismetrics/template-sdk@0.2.0':
     dependencies:
-      '@lorismetrics/card': 0.1.2
+      '@lorismetrics/card': 0.2.0
       quickjs-emscripten: 0.32.0
 
   esbuild@0.25.12:
