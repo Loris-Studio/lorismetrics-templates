@@ -4,41 +4,17 @@ on:
     branches: [main]
     tags: ['*@*']
   pull_request:
-
-# Until @lorismetrics/cli and @lorismetrics/template-sdk are on npm, CI builds them from the SDK
-# repository at a pinned commit (bump SDK_REF to take a newer SDK, then rebuild dist/ and commit it).
-# Once they are published: drop the SDK steps, run `pnpm install`, commit pnpm-lock.yaml, and use
-# `pnpm install --frozen-lockfile`, `pnpm typecheck` and `pnpm test`.
-env:
-  SDK_REF: 09fb7b8893ff3329376226ec4510ed6ff9776d01
-
 jobs:
   templates:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          repository: Loris-Studio/lorismetrics-template-sdk
-          ref: ${{ env.SDK_REF }}
-          path: .sdk
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Build the SDK
-        run: |
-          pnpm -C .sdk install --frozen-lockfile
-          pnpm -C .sdk build
-      - name: Link the SDK packages
-        run: |
-          mkdir -p node_modules/@lorismetrics
-          ln -s ../../.sdk/packages/template-sdk node_modules/@lorismetrics/template-sdk
-          ln -s ../../.sdk/packages/card node_modules/@lorismetrics/card
-      - name: Typecheck
-        run: .sdk/node_modules/.bin/tsc -p tsconfig.json
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
       # validate, draw every fixture, and fail when a committed dist/ is not a fresh build
-      - name: Test
-        run: node scripts/each.mjs test --check-dist
-        env:
-          LM_TEMPLATE: .sdk/packages/cli/dist/main.js
+      - run: pnpm test
