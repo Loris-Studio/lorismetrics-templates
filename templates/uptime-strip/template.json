@@ -8,7 +8,7 @@
   "icon": "icon.svg",
   "readme": "README.md",
   "license": "MIT",
-  "publisher": { "code": "lmp_0000000000" },
+  "publisher": { "code": "lmp_xfffffffff" },
   "dist": "dist",
   "entry": "card.json",
   "config": {
